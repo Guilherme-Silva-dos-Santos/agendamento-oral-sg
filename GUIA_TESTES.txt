@@ -1,0 +1,121 @@
+GUIA RAPIDO DE TESTES - AGENDAMENTO ODONTOLOGICO
+
+1) DADOS INSERIDOS NO BANCO (schema.sql)
+
+Tabela usuarios:
+- id: 1
+- nome: Administrador
+- email: admin@clinica.com
+- senha: admin123
+- tipo: admin
+
+Tabela profissionais:
+- id: 1 | Dra. Ana Souza | Ortodontia | ativo
+- id: 2 | Dr. Carlos Lima | Implantodontia | ativo
+- id: 3 | Dra. Marina Alves | Clinico Geral | ativo
+
+Tabela servicos:
+- id: 1 | Limpeza | 30 min | 120.00 | ativo
+- id: 2 | Avaliacao Inicial | 45 min | 150.00 | ativo
+- id: 3 | Clareamento | 60 min | 450.00 | ativo
+- id: 4 | Restauracao | 50 min | 280.00 | ativo
+- id: 5 | Extracao Simples | 40 min | 220.00 | ativo
+
+Tabela horarios_bloqueados:
+- id: 1 | profissional 1 | 2026-04-30 | 12:00 | Intervalo almoco
+- id: 2 | profissional 2 | 2026-04-30 | 15:00 | Reuniao interna
+
+2) O QUE PRECISA PARA OS TESTES FUNCIONAREM BEM
+
+- MySQL Server ligado.
+- application.properties preenchido corretamente:
+  db.url=jdbc:mysql://localhost:3306/agendamento_odontologico
+  db.user=root
+  db.password=SUA_SENHA
+- Rodar a classe App.java (nao App.class).
+- Informar horario no formato HH:MM (ex.: 18:00).
+- Usar IDs existentes para profissional e servico.
+
+3) FLUXOS DISPONIVEIS NO MENU
+
+Menu principal:
+- 1 - Novo agendamento (cliente)
+- 2 - Area administrativa
+- 0 - Sair
+
+Menu administrativo:
+- 1 - Dashboard
+- 2 - Listar agendamentos (com filtros)
+- 3 - Atualizar status de agendamento
+- 4 - Gerenciar profissionais
+- 5 - Gerenciar servicos
+- 6 - Gerenciar horarios bloqueados
+- 0 - Logout
+
+4) ROTEIRO DE TESTE RECOMENDADO (CLIENTE)
+
+Teste 1 - Agendamento valido:
+- Profissional: 1
+- Servico: 1
+- Data: 2026-05-02
+- Horario: 18:00 (ou 18)
+Resultado esperado: "Agendamento registrado com sucesso."
+
+Teste 2 - Conflito de horario:
+- Repetir mesmo profissional + data + horario do teste 1
+Resultado esperado: bloqueio por horario ocupado.
+
+Teste 3 - Horario bloqueado:
+- Profissional: 1
+- Data: 2026-04-30
+- Horario: 12:00
+Resultado esperado: bloqueio por horario indisponivel.
+
+Teste 4 - Email invalido:
+- Exemplo: guilherme-email-invalido
+Resultado esperado: erro de validacao de email.
+
+Teste 5 - Erro de entrada no formulario:
+- Exemplo: digitar data no campo ID do servico
+Resultado esperado: erro amigavel de entrada invalida e retorno ao menu, sem encerrar o sistema.
+
+5) ROTEIRO DE TESTE RECOMENDADO (ADMIN)
+
+Login:
+- Email: admin@clinica.com
+- Senha: admin123
+
+Teste 6 - Dashboard:
+- Menu admin -> opcao 1
+Resultado esperado: mostrar total de agendamentos e agendamentos do dia.
+
+Teste 7 - Filtro de agendamentos:
+- Menu admin -> opcao 2
+- Testar sem filtro e com filtro por data/status/profissional
+Resultado esperado: listagem coerente com os filtros.
+
+Teste 8 - Atualizacao de status:
+- Menu admin -> opcao 3
+- Atualizar um agendamento para confirmado/cancelado/concluido
+Resultado esperado: "Status atualizado com sucesso."
+
+Teste 9 - CRUD de profissionais:
+- Menu admin -> opcao 4
+- Cadastrar, listar, atualizar e inativar
+Resultado esperado: operacoes refletidas no banco e na listagem.
+
+Teste 10 - CRUD de servicos:
+- Menu admin -> opcao 5
+- Cadastrar, listar, atualizar e inativar
+Resultado esperado: operacoes refletidas no banco e na listagem.
+
+Teste 11 - Bloqueio de horario:
+- Menu admin -> opcao 6 -> cadastrar bloqueio
+- Validar em opcao 6 -> listar bloqueios
+- Tentar agendar no mesmo profissional/data/horario
+Resultado esperado: sistema bloqueia agendamento.
+
+Teste 12 - Remocao de bloqueio:
+- Menu admin -> opcao 6 -> remover bloqueio
+- Tentar agendar novamente no horario removido
+Resultado esperado: agendamento passa (se nao houver conflito por agendamento existente).
