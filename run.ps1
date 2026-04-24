@@ -5,6 +5,28 @@
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
+function Load-DotEnv {
+    $envFile = Join-Path $PSScriptRoot ".env"
+    if (-not (Test-Path $envFile)) {
+        return
+    }
+    Get-Content $envFile | ForEach-Object {
+        $line = $_.Trim()
+        if (-not $line -or $line.StartsWith("#")) {
+            return
+        }
+        $parts = $line -split "=", 2
+        if ($parts.Count -ne 2) {
+            return
+        }
+        $name = $parts[0].Trim()
+        $value = $parts[1].Trim().Trim('"').Trim("'")
+        if ($name) {
+            [System.Environment]::SetEnvironmentVariable($name, $value, "Process")
+        }
+    }
+}
+
 function Resolve-JavaHome {
     if ($env:JAVA_HOME -and (Test-Path "$env:JAVA_HOME\bin\java.exe")) {
         return $env:JAVA_HOME
@@ -32,6 +54,7 @@ if (-not $jh) {
 }
 $env:JAVA_HOME = $jh
 Write-Host "Usando JAVA_HOME=$env:JAVA_HOME"
+Load-DotEnv
 
 # Reduz avisos do Maven/Jansi em JDK 24+.
 if (-not $env:MAVEN_OPTS) {

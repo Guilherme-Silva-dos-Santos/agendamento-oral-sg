@@ -20,7 +20,8 @@ public class App {
         ProfissionalDao profissionalDao = new ProfissionalDao();
         UsuarioDao usuarioDao = new UsuarioDao();
         AgendamentoService agendamentoService = new AgendamentoService(agendamentoDao, horarioBloqueadoDao, servicoDao);
-        AdminService adminService = new AdminService(usuarioDao, agendamentoDao, profissionalDao, servicoDao, horarioBloqueadoDao);
+        AdminService adminService = new AdminService(
+                usuarioDao, agendamentoDao, profissionalDao, servicoDao, horarioBloqueadoDao);
         AgendamentoController agendamentoController = new AgendamentoController(agendamentoService);
         AdminController adminController = new AdminController(adminService);
 

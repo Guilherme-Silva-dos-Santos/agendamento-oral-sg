@@ -7,7 +7,7 @@ Tabela usuarios:
 - nome: Administrador
 - email: admin@clinica.com
 - senha: admin123
-- tipo: admin
+- tipo: ceo
 
 Tabela profissionais:
 - id: 1 | Dra. Ana Souza | Ortodontia | ativo

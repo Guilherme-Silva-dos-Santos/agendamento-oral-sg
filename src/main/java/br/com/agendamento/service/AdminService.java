@@ -1,14 +1,17 @@
 package br.com.agendamento.service;
 
+import br.com.agendamento.api.dto.RelatorioAtividadeDiariaResponse;
 import br.com.agendamento.dao.AgendamentoDao;
 import br.com.agendamento.dao.HorarioBloqueadoDao;
 import br.com.agendamento.dao.ProfissionalDao;
 import br.com.agendamento.dao.ServicoDao;
 import br.com.agendamento.dao.UsuarioDao;
+import br.com.agendamento.model.Agendamento;
 import br.com.agendamento.model.HorarioBloqueado;
 import br.com.agendamento.model.Profissional;
 import br.com.agendamento.model.Servico;
 import br.com.agendamento.model.StatusRegistro;
+import br.com.agendamento.model.TipoUsuario;
 import br.com.agendamento.model.Usuario;
 import java.time.LocalDate;
 import java.util.List;
@@ -23,7 +26,12 @@ public class AdminService {
     private final ServicoDao servicoDao;
     private final HorarioBloqueadoDao horarioBloqueadoDao;
 
-    public AdminService(UsuarioDao usuarioDao, AgendamentoDao agendamentoDao, ProfissionalDao profissionalDao, ServicoDao servicoDao, HorarioBloqueadoDao horarioBloqueadoDao) {
+    public AdminService(
+            UsuarioDao usuarioDao,
+            AgendamentoDao agendamentoDao,
+            ProfissionalDao profissionalDao,
+            ServicoDao servicoDao,
+            HorarioBloqueadoDao horarioBloqueadoDao) {
         this.usuarioDao = usuarioDao;
         this.agendamentoDao = agendamentoDao;
         this.profissionalDao = profissionalDao;
@@ -39,12 +47,55 @@ public class AdminService {
         return usuario;
     }
 
+    public List<Usuario> listarUsuarios() {
+        return usuarioDao.listarTodos();
+    }
+
+    public void cadastrarUsuario(Usuario usuario) {
+        if (usuario == null) {
+            throw new IllegalArgumentException("Dados do usuario obrigatorios.");
+        }
+        if (usuario.getNome() == null || usuario.getNome().isBlank()) {
+            throw new IllegalArgumentException("Nome do usuario obrigatorio.");
+        }
+        if (usuario.getEmail() == null || usuario.getEmail().isBlank()) {
+            throw new IllegalArgumentException("E-mail do usuario obrigatorio.");
+        }
+        if (usuario.getSenha() == null || usuario.getSenha().isBlank()) {
+            throw new IllegalArgumentException("Senha do usuario obrigatoria.");
+        }
+        if (usuario.getTipo() == null) {
+            throw new IllegalArgumentException("Tipo de usuario obrigatorio.");
+        }
+        String emailNormalizado = usuario.getEmail().trim().toLowerCase();
+        if (usuarioDao.existePorEmail(emailNormalizado)) {
+            throw new IllegalArgumentException("Ja existe um usuario com este e-mail.");
+        }
+        usuario.setEmail(emailNormalizado);
+        usuario.setNome(usuario.getNome().trim());
+        usuario.setSenha(usuario.getSenha().trim());
+        if (usuario.getTipo() == TipoUsuario.CEO && usuarioDao.listarTodos().stream().anyMatch(u -> u.getTipo() == TipoUsuario.CEO)) {
+            throw new IllegalArgumentException("Ja existe um usuario CEO cadastrado.");
+        }
+        usuarioDao.salvar(usuario);
+    }
+
     public Map<String, Long> gerarMetricasDashboard() {
         // Metricas simples para visao rapida operacional no menu admin.
         Map<String, Long> metricas = new HashMap<>();
         metricas.put("totalAgendamentos", agendamentoDao.contarTotal());
         metricas.put("agendamentosDoDia", agendamentoDao.contarDoDia(LocalDate.now()));
         return metricas;
+    }
+
+    public RelatorioAtividadeDiariaResponse gerarRelatorioAtividadesDiarias(LocalDate dataReferencia) {
+        LocalDate data = dataReferencia != null ? dataReferencia : LocalDate.now();
+        List<Agendamento> consultasDoDia = agendamentoDao.listarPorFiltro(data, null, null);
+        return new RelatorioAtividadeDiariaResponse(
+                data,
+                consultasDoDia.size(),
+                consultasDoDia,
+                List.of());
     }
 
     public void cadastrarProfissional(Profissional profissional) {
@@ -146,4 +197,5 @@ public class AdminService {
             throw new IllegalArgumentException("Motivo do bloqueio obrigatorio.");
         }
     }
+
 }

@@ -41,9 +41,10 @@
         <ul class="sidebar__nav">
           <li><button type="button" class="is-active" data-view="dashboard">Visão geral</button></li>
           <li><button type="button" data-view="agendamentos">Agenda</button></li>
-          <li><button type="button" data-view="profissionais">Equipe</button></li>
+          <li id="navProfissionais"><button type="button" data-view="profissionais">Equipe</button></li>
           <li><button type="button" data-view="servicos">Serviços</button></li>
           <li><button type="button" data-view="bloqueios">Indisponibilidades</button></li>
+          <li id="navUsuarios" style="display: none"><button type="button" data-view="usuarios">Usuários</button></li>
         </ul>
         <div class="sidebar__footer">
           <button type="button" id="btnLogout">Encerrar sessão</button>
@@ -58,6 +59,16 @@
 
         <section id="view-dashboard" class="view view--active" data-eyebrow="Clínica Oral SG" data-title="Visão geral" aria-label="Visão geral">
           <div class="row-metrics" id="metrics"></div>
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Relatório de atividades do dia</h2>
+              <div class="panel__actions">
+                <button type="button" class="btn btn--secondary" id="btnExportarPdfDia">Exportar PDF</button>
+              </div>
+            </div>
+            <div class="report-day__meta" id="relatorioDiaMeta"></div>
+            <div class="table-wrap" id="relatorioDiaTabela"></div>
+          </div>
           <p class="hint">Acompanhe a operação do dia e acesse a agenda, a equipe, os serviços e as indisponibilidades pelo menu ao lado.</p>
         </section>
 
@@ -151,7 +162,7 @@
             </div>
             <div id="tableProfs" class="table-wrap"></div>
           </div>
-          <div class="panel">
+          <div class="panel" id="panelNovoProfContainer">
             <div class="panel__head">
               <h2>Incluir profissional</h2>
             </div>
@@ -178,7 +189,7 @@
             </div>
             <div id="tableServ" class="table-wrap"></div>
           </div>
-          <div class="panel">
+          <div class="panel" id="panelNovoServContainer">
             <div class="panel__head">
               <h2>Incluir serviço</h2>
             </div>
@@ -232,6 +243,45 @@
               </div>
               <div class="form-row full">
                 <button type="submit" class="btn btn--primary">Aplicar bloqueio</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="view-usuarios" class="view" data-eyebrow="Administração" data-title="Usuários" aria-label="Usuários">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Usuários do sistema</h2>
+            </div>
+            <div id="tableUsuarios" class="table-wrap"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Cadastrar novo usuário</h2>
+            </div>
+            <form class="form-grid form-grid--stack" id="formNovoUsuario">
+              <div class="form-row">
+                <label for="nu_nome">Nome *</label>
+                <input id="nu_nome" type="text" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="nu_email">E-mail *</label>
+                <input id="nu_email" type="email" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="nu_senha">Senha *</label>
+                <input id="nu_senha" type="password" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="nu_tipo">Perfil *</label>
+                <select id="nu_tipo" required>
+                  <option value="ATENDENTE">Atendente</option>
+                  <option value="GERENTE">Gerente</option>
+                  <option value="CEO">CEO</option>
+                </select>
+              </div>
+              <div class="form-row full">
+                <button type="submit" class="btn btn--primary">Criar usuário</button>
               </div>
             </form>
           </div>

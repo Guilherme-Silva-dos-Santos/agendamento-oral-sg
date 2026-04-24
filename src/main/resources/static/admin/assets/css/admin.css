@@ -344,6 +344,11 @@ a:hover {
   color: var(--clr-teal);
   font-weight: 600;
 }
+.panel__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
 .filters {
   display: flex;
@@ -494,6 +499,25 @@ table.data code {
   font-size: 0.8rem;
   color: var(--clr-muted);
   margin-top: 6px;
+}
+
+.report-day__meta {
+  padding: 14px 20px 0;
+  font-size: 0.86rem;
+  color: var(--clr-muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--clr-teal-pale);
+  color: #0f766e;
+  font-size: 0.8rem;
 }
 
 .toast {
