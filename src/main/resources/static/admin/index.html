@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clínica Oral SG — Painel operacional</title>
+    <link rel="stylesheet" href="assets/css/admin.css" />
+  </head>
+  <body>
+    <div id="login" class="login">
+      <div class="login__card">
+        <div class="login__logo">
+          <img src="assets/images/logo.svg" alt="Clínica Oral SG" height="48" width="auto" />
+        </div>
+        <h1 class="login__title">Portal da equipe</h1>
+        <p class="login__eyebrow">Clínica Oral SG · Uso interno</p>
+        <p class="login__tagline">Recepção e gestão da agenda com o mesmo padrão de excelência do nosso atendimento.</p>
+        <p id="loginError" class="login__error" role="alert"></p>
+        <form id="loginForm" autocomplete="on">
+          <div class="login__field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required style="width: 100%" />
+          </div>
+          <div class="login__field">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" required style="width: 100%" />
+          </div>
+          <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 8px">Acessar painel</button>
+        </form>
+        <p class="login__foot">Dados de pacientes são confidenciais. Não compartilhe seu acesso.</p>
+      </div>
+    </div>
+
+    <div id="app" class="app">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="sidebar__logo">
+          <img src="assets/images/logo.svg" alt="Clínica Oral SG" width="120" height="40" />
+        </div>
+        <p class="sidebar__tagline">Excelência no cuidado, também na gestão.</p>
+        <div class="sidebar__user" id="userBox"></div>
+        <ul class="sidebar__nav">
+          <li><button type="button" class="is-active" data-view="dashboard">Visão geral</button></li>
+          <li><button type="button" data-view="agendamentos">Agenda</button></li>
+          <li><button type="button" data-view="profissionais">Equipe</button></li>
+          <li><button type="button" data-view="servicos">Serviços</button></li>
+          <li><button type="button" data-view="bloqueios">Indisponibilidades</button></li>
+        </ul>
+        <div class="sidebar__footer">
+          <button type="button" id="btnLogout">Encerrar sessão</button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="main__header">
+          <p class="main__eyebrow" id="viewEyebrow">Clínica Oral SG</p>
+          <h1 class="main__title" id="viewTitle">Visão geral</h1>
+        </header>
+
+        <section id="view-dashboard" class="view view--active" data-eyebrow="Clínica Oral SG" data-title="Visão geral" aria-label="Visão geral">
+          <div class="row-metrics" id="metrics"></div>
+          <p class="hint">Acompanhe a operação do dia e acesse a agenda, a equipe, os serviços e as indisponibilidades pelo menu ao lado.</p>
+        </section>
+
+        <section id="view-agendamentos" class="view" data-eyebrow="Operação" data-title="Agenda" aria-label="Agenda">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Compromissos e filtros</h2>
+              <div class="filters">
+                <div>
+                  <label for="filtroData">Data da consulta</label>
+                  <input type="date" id="filtroData" />
+                </div>
+                <div>
+                  <label for="filtroTodosPeriodos">Período</label>
+                  <select id="filtroTodosPeriodos">
+                    <option value="data">Apenas data selecionada</option>
+                    <option value="todos">Todos os compromissos</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="filtroProf">Profissional</label>
+                  <select id="filtroProf">
+                    <option value="">Todos</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="filtroStatus">Situação</label>
+                  <select id="filtroStatus">
+                    <option value="">Todas</option>
+                    <option value="PENDENTE">Pendente</option>
+                    <option value="CONFIRMADO">Confirmado</option>
+                    <option value="CANCELADO">Cancelado</option>
+                    <option value="CONCLUIDO">Concluído</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn--secondary" id="btnAplicarFiltros">Atualizar lista</button>
+                <button type="button" class="btn btn--primary" id="btnNovoAg">Novo compromisso</button>
+              </div>
+            </div>
+            <div id="tableAgendamentos" class="table-wrap"></div>
+          </div>
+          <div class="panel" id="panelNovoAg" style="display: none">
+            <div class="panel__head">
+              <h2>Novo compromisso na agenda</h2>
+              <button type="button" class="btn btn--ghost btn--small" id="btnCancelNovo">Fechar</button>
+            </div>
+            <form class="form-grid" id="formNovoAg">
+              <div class="form-row">
+                <label for="na_nome">Nome do paciente *</label>
+                <input id="na_nome" type="text" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="na_email">E-mail *</label>
+                <input id="na_email" type="email" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="na_tel">Telefone *</label>
+                <input id="na_tel" type="text" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="na_prof">Profissional *</label>
+                <select id="na_prof" required></select>
+              </div>
+              <div class="form-row">
+                <label for="na_serv">Serviço *</label>
+                <select id="na_serv" required></select>
+              </div>
+              <div class="form-row">
+                <label for="na_data">Data *</label>
+                <input id="na_data" type="date" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="na_hora">Horário *</label>
+                <input id="na_hora" type="time" required style="width: 100%" />
+              </div>
+              <div class="form-row full">
+                <label for="na_obs">Observações</label>
+                <textarea id="na_obs"></textarea>
+              </div>
+              <div class="form-row full" style="display: flex; gap: 10px; align-items: center">
+                <button type="submit" class="btn btn--primary">Confirmar na agenda</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="view-profissionais" class="view" data-eyebrow="Cadastros" data-title="Equipe" aria-label="Equipe">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Profissionais da clínica</h2>
+            </div>
+            <div id="tableProfs" class="table-wrap"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Incluir profissional</h2>
+            </div>
+            <form class="form-grid form-grid--stack" id="formNovoProf">
+              <div class="form-row">
+                <label for="np_nome">Nome *</label>
+                <input id="np_nome" type="text" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="np_esp">Especialidade *</label>
+                <input id="np_esp" type="text" required style="width: 100%" />
+              </div>
+              <div class="form-row full">
+                <button type="submit" class="btn btn--primary">Salvar na equipe</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="view-servicos" class="view" data-eyebrow="Cadastros" data-title="Serviços" aria-label="Serviços">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Serviços oferecidos</h2>
+            </div>
+            <div id="tableServ" class="table-wrap"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Incluir serviço</h2>
+            </div>
+            <form class="form-grid form-grid--stack" id="formNovoServ">
+              <div class="form-row">
+                <label for="ns_nome">Nome *</label>
+                <input id="ns_nome" type="text" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="ns_dur">Duração (min) *</label>
+                <input id="ns_dur" type="number" min="1" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="ns_valor">Valor (R$) *</label>
+                <input id="ns_valor" type="number" min="0.01" step="0.01" required style="width: 100%" />
+              </div>
+              <div class="form-row full">
+                <button type="submit" class="btn btn--primary">Salvar serviço</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="view-bloqueios" class="view" data-eyebrow="Operação" data-title="Indisponibilidades" aria-label="Indisponibilidades">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Horários bloqueados na agenda</h2>
+            </div>
+            <div id="tableBloq" class="table-wrap"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Bloquear horário (intervalo, reunião, etc.)</h2>
+            </div>
+            <form class="form-grid form-grid--stack" id="formNovoBloq">
+              <div class="form-row">
+                <label for="nb_prof">Profissional *</label>
+                <select id="nb_prof" required></select>
+              </div>
+              <div class="form-row">
+                <label for="nb_data">Data *</label>
+                <input id="nb_data" type="date" required style="width: 100%" />
+              </div>
+              <div class="form-row">
+                <label for="nb_hora">Horário *</label>
+                <input id="nb_hora" type="time" required style="width: 100%" />
+              </div>
+              <div class="form-row full">
+                <label for="nb_mot">Motivo (visível para a equipe) *</label>
+                <input id="nb_mot" type="text" required style="width: 100%" placeholder="Ex.: intervalo de almoço, capacitação" />
+              </div>
+              <div class="form-row full">
+                <button type="submit" class="btn btn--primary">Aplicar bloqueio</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <footer class="main__footer">
+          <p>© <span id="footerYear"></span> Clínica Oral SG · Painel operacional · Uso exclusivo da equipe.</p>
+        </footer>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="assets/js/app.js" defer></script>
+  </body>
+</html>
