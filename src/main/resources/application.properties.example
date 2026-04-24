@@ -1,0 +1,7 @@
+db.url=jdbc:mysql://localhost:3306/agendamento_odontologico
+db.user=root
+db.password=SUA_SENHA
+
+# Servidor do painel administrativo (HTML em /static/admin)
+server.port=8080
+spring.application.name=agendamento-oral-sg

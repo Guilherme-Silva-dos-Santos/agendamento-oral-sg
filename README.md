@@ -43,7 +43,7 @@ src/main/resources/
 
 1. Inicie o MySQL localmente.
 2. Execute `src/main/resources/schema.sql`.
-3. Configure `src/main/resources/application.properties` com os dados do seu ambiente.
+3. Crie `src/main/resources/application.properties` a partir de `src/main/resources/application.properties.example` e preencha com os dados do seu ambiente.
 
 Exemplo:
 

@@ -20,3 +20,7 @@ Thumbs.db
 # Local scripts or temp outputs
 *.tmp
 
+# Local config with secrets
+src/main/resources/application.properties
+.env
+
