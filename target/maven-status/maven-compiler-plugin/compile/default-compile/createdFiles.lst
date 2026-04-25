@@ -1,0 +1,15 @@
+br\com\agendamento\AgendamentoApplication.class
+br\com\agendamento\api\dto\StatusAgendamentoRequest.class
+br\com\agendamento\api\AdminRestController.class
+br\com\agendamento\api\dto\LoginRequest.class
+br\com\agendamento\api\AuthRestController.class
+br\com\agendamento\config\WebConfig.class
+br\com\agendamento\config\WebConstants.class
+br\com\agendamento\api\dto\UsuarioView.class
+br\com\agendamento\api\AgendamentoRestController.class
+br\com\agendamento\api\dto\RelatorioAtividadeDiariaResponse.class
+br\com\agendamento\config\SessionAuthInterceptor.class
+br\com\agendamento\config\AppConfig.class
+br\com\agendamento\api\RestExceptionHandler.class
+br\com\agendamento\api\dto\CriarUsuarioRequest.class
+br\com\agendamento\api\dto\ErrorResponse.class
