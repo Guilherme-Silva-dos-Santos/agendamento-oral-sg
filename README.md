@@ -1,97 +1,122 @@
-# Sistema de Agendamento para Clinica Odontologica - Java + MySQL
+# Sistema de Agendamento Odontologico
 
-Aplicacao Java com arquitetura MVC para gerenciamento de agendamentos, profissionais, servicos e horarios bloqueados.
+Aplicacao Java para gerenciamento de agenda de clinica odontologica, com API REST e painel web administrativo.
 
-## Objetivo
-
-Oferecer uma base de sistema real para clinicas e negocios de atendimento com:
-
-- fluxo de agendamento para clientes;
-- controle administrativo completo;
-- validacoes de disponibilidade;
-- persistencia em MySQL com JDBC.
-
-## Stack Tecnologica
+## Tecnologias
 
 - Java 17+
-- JDBC
-- MySQL
+- Spring Boot 3
 - Maven
+- MySQL
+- HTML/CSS/JavaScript (painel em `static/admin`)
 
-## Estrutura do Projeto
+## Funcionalidades
+
+- Login administrativo com sessao (`JSESSIONID`)
+- Controle de acesso por perfil:
+  - `CEO`: acesso total ao sistema
+  - `GERENTE`: acesso total, exceto exclusao/inativacao de membros da equipe
+  - `ATENDENTE`: agenda e indisponibilidades completas, cadastro de servicos e exportacao de relatorio em PDF
+- Dashboard com metricas da agenda
+- Listagem de compromissos com filtros
+- Filtro de periodo para ver apenas uma data ou todos os compromissos
+- Atualizacao de status (`PENDENTE`, `CONFIRMADO`, `CANCELADO`, `CONCLUIDO`)
+- CRUD de profissionais
+- CRUD de servicos
+- Gestao de horarios bloqueados
+- Cadastro de usuarios (somente para `CEO` e `GERENTE`)
+- Exportacao de relatorio diario com layout profissional em PDF
+
+## Estrutura principal
 
 ```text
-src/
-├── main/java/br/com/agendamento
-│   ├── model
-│   ├── dao
-│   ├── connection
-│   ├── service
-│   ├── controller
-│   └── view
-└── main/resources
-    ├── application.properties
-    └── schema.sql
+src/main/java/br/com/agendamento/
+├── AgendamentoApplication.java
+├── api/
+├── config/
+├── controller/
+├── dao/
+├── model/
+└── service/
+
+src/main/resources/
+├── application.properties
+├── schema.sql
+└── static/admin/
 ```
 
-## Banco de Dados
+## Preparacao do banco
 
-O arquivo `src/main/resources/schema.sql` cria:
+1. Inicie o MySQL localmente.
+2. Execute `src/main/resources/schema.sql`.
+3. Crie `src/main/resources/application.properties` a partir de `src/main/resources/application.properties.example` e preencha com os dados do seu ambiente.
 
-- tabelas `usuarios`, `profissionais`, `servicos`, `agendamentos`, `horarios_bloqueados`;
-- chaves estrangeiras de integridade;
-- dados iniciais para teste (admin, profissionais, servicos e bloqueios).
-
-## Como Executar
-
-1. Garanta que o MySQL Server esteja rodando.
-2. Execute o script `src/main/resources/schema.sql` no MySQL Workbench.
-3. Configure credenciais em `src/main/resources/application.properties`.
-4. Abra e execute a classe `br.com.agendamento.App`.
-
-Exemplo de `application.properties`:
+Exemplo:
 
 ```properties
 db.url=jdbc:mysql://localhost:3306/agendamento_odontologico
 db.user=root
-db.password=sua_senha
+db.password=SUA_SENHA
+server.port=${SERVER_PORT:8081}
 ```
 
-## Funcionalidades Implementadas
+### Migracao de perfis (obrigatorio para base antiga)
 
-### Area do Cliente (console)
+Se seu banco ainda estiver com tipos antigos (`admin`/`user`), execute:
 
-- novo agendamento com validacao de entrada;
-- validacao de dados do cliente (nome, email, telefone);
-- bloqueio de conflito de horario ocupado;
-- bloqueio de horario indisponivel.
+- `MIGRACAO_PERFIS_USUARIO.sql`
 
-### Area Administrativa (console)
+O script converte:
+- `admin -> ceo`
+- `user -> atendente`
 
-- login administrativo;
-- dashboard com total de agendamentos e agendamentos do dia;
-- listagem de agendamentos com filtros por data, profissional e status;
-- atualizacao de status do agendamento (confirmado, cancelado, concluido);
-- CRUD de profissionais (cadastrar, listar, atualizar, inativar);
-- CRUD de servicos (cadastrar, listar, atualizar, inativar);
-- gerenciamento de horarios bloqueados (cadastrar, listar, remover).
+## Como executar
 
-## Credenciais e Dados Iniciais
+No Windows, na raiz do projeto:
 
-- Admin: `admin@clinica.com`
+- PowerShell: `.\run.ps1 -q -DskipTests spring-boot:run`
+- CMD: `run.bat -q -DskipTests spring-boot:run`
+- Maven instalado: `mvn spring-boot:run`
+
+Acesse:
+
+- `http://localhost:8081/`
+- `http://localhost:8081/admin/index.html`
+
+## Credenciais iniciais (seed)
+
+- Email: `admin@clinica.com`
 - Senha: `admin123`
+- Perfil inicial: `ceo`
 
-IDs iniciais para testes:
+## API principal
 
-- Profissionais: `1`, `2`, `3`
-- Servicos: `1`, `2`, `3`, `4`, `5`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
+- `GET /api/admin/dashboard`
+- `GET /api/admin/dashboard/relatorio-diario`
+- `GET /api/admin/usuarios`
+- `POST /api/admin/usuarios`
+- `GET /api/admin/profissionais`
+- `POST /api/admin/profissionais`
+- `DELETE /api/admin/profissionais/{id}`
+- `GET /api/admin/servicos`
+- `POST /api/admin/servicos`
+- `DELETE /api/admin/servicos/{id}`
+- `GET /api/admin/bloqueios`
+- `POST /api/admin/bloqueios`
+- `DELETE /api/admin/bloqueios/{id}`
+- `GET /api/agendamentos`
+- `POST /api/agendamentos`
+- `PATCH /api/agendamentos/{id}/status`
 
-## Guia de Testes
+## Testes manuais
 
-Para um roteiro completo de validacao, consulte `GUIA_TESTES.txt`.
+Use o roteiro em `GUIA_TESTES.txt`.
 
-## Proximos Passos Recomendados
+## Publicacao segura (Git/GitHub)
 
-- adicionar testes automatizados (service/dao);
-- aplicar hash de senha (ex.: BCrypt);
-- evoluir de console para API REST (Spring Boot) mantendo a regra de negocio atual.
+- Nao commitar senhas reais, tokens ou chaves.
+- `application.properties` deve conter valores locais do ambiente.
+- Arquivos de build (`target/`) e configuracoes locais de IDE devem ficar fora do commit.

@@ -1,11 +1,13 @@
 package br.com.agendamento.controller;
 
+import br.com.agendamento.api.dto.RelatorioAtividadeDiariaResponse;
 import br.com.agendamento.model.HorarioBloqueado;
 import br.com.agendamento.model.Profissional;
 import br.com.agendamento.model.Servico;
 import br.com.agendamento.model.Usuario;
-import br.com.agendamento.service.AdminService;
+import java.time.LocalDate;
 import java.util.List;
+import br.com.agendamento.service.AdminService;
 import java.util.Map;
 
 public class AdminController {
@@ -20,8 +22,20 @@ public class AdminController {
         return adminService.autenticar(email, senha);
     }
 
+    public List<Usuario> listarUsuarios() {
+        return adminService.listarUsuarios();
+    }
+
+    public void cadastrarUsuario(Usuario usuario) {
+        adminService.cadastrarUsuario(usuario);
+    }
+
     public Map<String, Long> carregarDashboard() {
         return adminService.gerarMetricasDashboard();
+    }
+
+    public RelatorioAtividadeDiariaResponse carregarRelatorioAtividadesDiarias(LocalDate dataReferencia) {
+        return adminService.gerarRelatorioAtividadesDiarias(dataReferencia);
     }
 
     public void cadastrarProfissional(Profissional profissional) {

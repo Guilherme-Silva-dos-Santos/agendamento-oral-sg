@@ -7,7 +7,7 @@ Tabela usuarios:
 - nome: Administrador
 - email: admin@clinica.com
 - senha: admin123
-- tipo: admin
+- tipo: ceo
 
 Tabela profissionais:
 - id: 1 | Dra. Ana Souza | Ortodontia | ativo
@@ -35,6 +35,19 @@ Tabela horarios_bloqueados:
 - Rodar a classe App.java (nao App.class).
 - Informar horario no formato HH:MM (ex.: 18:00).
 - Usar IDs existentes para profissional e servico.
+
+Alternativa — painel web (navegador, uso em escritorio):
+- Necessario: JDK 17 ou superior, MySQL e application.properties (mesmo banco do item 2 acima).
+- Abra o terminal na pasta deste repositorio (agendamento-oral-sg), nao na pasta da landing (clinica_oral_sg).
+- Se o comando "mvn" nao existir no Windows: use o Maven Wrapper incluido no projeto:
+    PowerShell:  .\run.ps1 spring-boot:run
+    CMD:         run.bat spring-boot:run
+  (O script run.ps1 descobre JAVA_HOME a partir do "java" do PATH, inclusive com Oracle javapath.)
+- Se voce tiver Maven instalado no PATH: mvn spring-boot:run
+- Abra no navegador: http://localhost:8080/   (ou http://localhost:8080/admin/index.html)
+- Efetue login com o mesmo e-mail e senha do admin (veja secao 5 - Login).
+- O painel oferece: inicio (metricas), agendamentos (filtro, status, novo), profissionais, servicos, bloqueios, sair.
+- A API REST fica em /api (sessao via cookie; mesmo host que o site estatico).
 
 3) FLUXOS DISPONIVEIS NO MENU
 
@@ -119,3 +132,12 @@ Teste 12 - Remocao de bloqueio:
 - Menu admin -> opcao 6 -> remover bloqueio
 - Tentar agendar novamente no horario removido
 Resultado esperado: agendamento passa (se nao houver conflito por agendamento existente).
+
+6) PAINEL WEB (RESUMO)
+
+- Login na tela inicial (Portal da equipe); apos sucesso, use o menu lateral.
+- Visao geral: cards com total de compromissos na agenda e do dia.
+- Agenda: data (padrao hoje), filtro por profissional e situacao, atualizacao na propria tabela, "Novo compromisso" para registrar.
+- Equipe / Servicos: tabelas + formularios de inclusao; "Desativar" na tabela quando o cadastro estiver ativo.
+- Indisponibilidades: bloqueios de horario na agenda; "Remover" na tabela.
+- Encerrar sessao: logout no servidor e recarga da pagina.

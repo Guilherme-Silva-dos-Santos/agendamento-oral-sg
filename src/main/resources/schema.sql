@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     nome VARCHAR(120) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
-    tipo ENUM('admin', 'user') NOT NULL
+    tipo ENUM('ceo', 'gerente', 'atendente') NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS profissionais (
@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS horarios_bloqueados (
 );
 
 INSERT INTO usuarios (id, nome, email, senha, tipo) VALUES
-    (1, 'Administrador', 'admin@clinica.com', 'admin123', 'admin')
+    (1, 'Administrador', 'admin@clinica.com', 'admin123', 'ceo')
 ON DUPLICATE KEY UPDATE
     nome = VALUES(nome),
     senha = VALUES(senha),

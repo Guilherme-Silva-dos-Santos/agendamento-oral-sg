@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Clinica Oral SG</title>
+  <defs>
+    <style>
+      .tooth {
+        fill: none;
+        stroke: #4fc3b4;
+        stroke-width: 3.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .brand {
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 23px;
+        fill: currentColor;
+      }
+      .brand-oral {
+        fill: #4fc3b4;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <path class="tooth" d="M28 14c-8-5-18-1-20 10-3 16 7 30 14 30 5 0 5-7 8-10 3 3 3 10 8 10 7 0 17-14 14-30-2-11-12-15-20-10h-4z" />
+  <path class="tooth" d="M30 29c4 4 10 4 14 0" />
+
+  <text class="brand" x="66" y="43">
+    Clinica <tspan class="brand-oral">Oral</tspan> SG
+  </text>
+</svg>
